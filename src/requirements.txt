@@ -1,2 +1,3 @@
 fastapi[standard]
 pydantic
+eval_type_backport

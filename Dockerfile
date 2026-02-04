@@ -1,4 +1,4 @@
-FROM docker.sunet.se/drive/nextcloud-custom:30.0.14.2-3
+FROM docker.sunet.se/drive/nextcloud-custom:32.0.5.1-1
 
 RUN apt update && apt install -y \
     python3-pip
@@ -8,7 +8,7 @@ USER www-data
 WORKDIR /var/www/python
 COPY src/main.py main.py
 COPY src/requirements.txt requirements.txt
-RUN pip install --break-system-packages -r requirements.txt
+RUN pip3 install -r requirements.txt
 
 EXPOSE 8000
 ENTRYPOINT ["/var/www/.local/bin/fastapi", "run", "./main.py"]
